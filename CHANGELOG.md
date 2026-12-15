@@ -22,6 +22,8 @@
 
 ### Fixed
 
+- Sensors now show their first reading straight away when Home Assistant starts within a minute of the machine
+  booting. Before, the proxy and device counts could show 0 until the machine had been up for a minute.
 - Putting a proxy in a room, moving it to another room or renaming it in Home Assistant now takes effect straight
   away. Before, Roomwise kept using the old room and name until Home Assistant restarted, so the "proxies without a
   room" repair stayed up and nobody was placed in the newly assigned room.
