@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import pytest
+from bluetooth_data_tools import monotonic_time_coarse
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
@@ -218,6 +219,8 @@ async def test_update_seeds_configured_devices_and_announces_unfinished_ones(has
 
     async_dispatcher_connect(hass, SIGNAL_DEVICE_NEW, _heard)
 
+    # Not due: after a day of uptime the first prune would drop the just-seeded device until the next cycle.
+    coordinator.stamp_last_prune = monotonic_time_coarse()
     assert coordinator._async_update_data_internal() is True
     assert MAC_A in coordinator.devices
     assert announced == []  # no entities wanted for it yet

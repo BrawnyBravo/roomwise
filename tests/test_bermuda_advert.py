@@ -111,7 +111,7 @@ def test_calculate_data_device_arrived(bermuda_advert):
 
 def test_calculate_data_device_away(bermuda_advert):
     """Test calculate_data method when device is away."""
-    bermuda_advert.stamp = 0.0
+    bermuda_advert.stamp = float("-inf")  # long ago, whatever the uptime
     bermuda_advert.new_stamp = None
     bermuda_advert.calculate_data()
     assert bermuda_advert.rssi_distance is None

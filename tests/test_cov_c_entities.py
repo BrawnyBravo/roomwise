@@ -209,6 +209,18 @@ async def test_global_entity_basics(hass: HomeAssistant):
         assert ent._cached_ratelimit("b") == "b"
 
 
+@pytest.mark.parametrize("uptime", [0.0, 5.0, 45.0, 1000.0])
+async def test_first_reading_is_published_even_just_after_boot(hass: HomeAssistant, uptime: float):
+    """The monotonic clock counts from boot, so a small value must not look like a fresh cache."""
+    with patch.object(entity_mod, "monotonic_time_coarse", return_value=uptime):
+        total = sensor.BermudaTotalProxyCount(SimpleNamespace(hass=hass, scanner_list=["a", "b"]), SimpleNamespace())
+        assert total.native_value == 2
+        distance = _make(sensor.BermudaSensor, hass, _device(ref_power_changed=-100.0))
+        assert distance._cached_ratelimit(3.5, interval=60) == 3.5
+        rssi = _make(sensor.BermudaSensor, hass, _device(ref_power_changed=-100.0))
+        assert rssi._cached_ratelimit(-70, fast_falling=False, fast_rising=True, interval=60) == -70
+
+
 # ---------------------------------------------------------------- sensor.py
 
 

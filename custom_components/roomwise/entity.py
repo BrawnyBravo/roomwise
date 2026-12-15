@@ -51,7 +51,7 @@ class BermudaEntity(CoordinatorEntity):
 
         self.bermuda_update_interval = config_entry.options.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL)
         self.bermuda_last_state: Any = 0
-        self.bermuda_last_stamp: float = 0
+        self.bermuda_last_stamp: float = float("-inf")  # never; 0 would look recent just after boot
         self._last_written: tuple | None = None  # see _handle_coordinator_update
 
     def _cached_ratelimit(self, statevalue: Any, fast_falling=True, fast_rising=False, interval=None):
@@ -193,7 +193,7 @@ class BermudaGlobalEntity(CoordinatorEntity):
         self.coordinator = coordinator
         self.config_entry = config_entry
         self._cache_ratelimit_value = None
-        self._cache_ratelimit_stamp: float = 0
+        self._cache_ratelimit_stamp: float = float("-inf")  # never; 0 would look recent just after boot
         self._cache_ratelimit_interval = 60
 
     @callback
