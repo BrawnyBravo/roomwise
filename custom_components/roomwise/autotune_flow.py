@@ -16,7 +16,7 @@ from homeassistant.helpers.selector import (
     SelectSelectorConfig,
 )
 
-from .autotune import DEFAULT_MIN_LANDMARKS, Landmark, format_table
+from .autotune import DEFAULT_MIN_LANDMARKS, Landmark
 from .autotune_ha import (
     CONF_AUTOTUNE_LANDMARKS,
     DEFAULT_AUTOTUNE_MINUTES,
@@ -28,8 +28,10 @@ from .autotune_ha import (
     candidates,
     discover,
     receiver_name,
+    result_table,
     settings_to_options,
 )
+from .autotune_recheck import CONF_AUTOTUNE_RECHECK, recheck_landmarks
 from .const import CONF_MAX_RADIUS, CONF_RSSI_OFFSETS, CONF_SCANNER_MAX_RADIUS, DEFAULT_MAX_RADIUS
 
 if TYPE_CHECKING:
@@ -212,12 +214,7 @@ class AutotuneOptionsMixin:
                 return await self._update_options()
             return self.async_abort(reason="autotune_not_applied")
 
-        found = self._autotune_found
-        scanner_names = {s.id: s.name for s in found.scanners} if found else {}
-        table = format_table(report, scanner_names)
-        if found:  # show room names rather than area ids
-            for area_id, area_name in found.area_names.items():
-                table = table.replace(f"| {area_id} |", f"| {area_name} |")
+        table = result_table(report, self._autotune_found)
         schema = {}
         if report.recommend:
             schema[vol.Required(CONF_AUTOTUNE_APPLY, default=True)] = bool
@@ -225,6 +222,24 @@ class AutotuneOptionsMixin:
             step_id="autotune_result",
             data_schema=vol.Schema(schema),
             description_placeholders={"summary": report.summary, "table": table},
+        )
+
+    async def async_step_autotune_recheck(self, user_input: dict[str, Any] | None = None):
+        """Switch the weekly background check on or off."""
+        if user_input is not None:
+            self.options[CONF_AUTOTUNE_RECHECK] = user_input[CONF_AUTOTUNE_RECHECK]
+            return await self._update_options()
+        landmarks, _ = recheck_landmarks(self.hass, self.coordinator, self.options)
+        return self.async_show_form(
+            step_id="autotune_recheck",
+            data_schema=vol.Schema(
+                {vol.Required(CONF_AUTOTUNE_RECHECK, default=self.options.get(CONF_AUTOTUNE_RECHECK, False)): bool}
+            ),
+            description_placeholders={
+                "device_count": str(len(landmarks)),
+                "min_devices": str(DEFAULT_MIN_LANDMARKS),
+                "minutes": str(DEFAULT_AUTOTUNE_MINUTES),
+            },
         )
 
     async def async_step_autotune_reset(self, user_input: dict[str, Any] | None = None):

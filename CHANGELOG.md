@@ -8,6 +8,10 @@
   device stay closer to a new room's receiver for that many seconds before its room changes. **Keep room on signal
   loss** keeps showing the last room for that many seconds when no receiver is in range, before showing unknown.
   The Area Reason sensor shows when a room is being held (the time left is in its attributes).
+- **Weekly auto-tune check** (off by default, in Configure): once a week Roomwise listens for 10 minutes in the
+  background. When other settings would put more of your fixed devices in the right room, it offers them in a repair;
+  nothing changes unless you submit it, and "Reset auto-tune settings" still undoes it. It also tells you when a proxy
+  seems to have been moved.
 
 ### Changed
 

@@ -233,6 +233,11 @@ class ScannerMixin:
                     is_fixable=False,
                 )
 
+    @property
+    def scanners_silent(self) -> list[str]:
+        """Names of the scanners reported as quiet."""
+        return self._scanners_silent or []
+
     def _async_check_silent_scanners(self):
         """
         Raise a repair for any scanners that have sent nothing for SCANNER_SILENT_AFTER.

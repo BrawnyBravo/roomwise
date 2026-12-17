@@ -33,6 +33,7 @@ from .autotune import (
     TuneReport,
     evaluate,
     export_dict,
+    format_table,
 )
 from .const import (
     ADDR_TYPE_IBEACON,
@@ -327,6 +328,15 @@ def settings_to_options(report: TuneReport, options: dict) -> dict:
     if report.tuned_ref_power and report.proposed.ref_power != report.current.ref_power:
         out[CONF_REF_POWER] = report.proposed.ref_power
     return out
+
+
+def result_table(report: TuneReport, found: Discovery | None) -> str:
+    """The report's tables with receiver and room names rather than addresses and ids."""
+    table = format_table(report, {s.id: s.name for s in found.scanners} if found else {})
+    if found:
+        for area_id, area_name in found.area_names.items():
+            table = table.replace(f"| {area_id} |", f"| {area_name} |")
+    return table
 
 
 class SampleCollector:

@@ -30,6 +30,8 @@ ICON_DEFAULT_FLOOR: Final = "mdi:selection-marker"  # "mdi:floor-plan"
 # Issue/repair translation keys. If you change these you MUST also update the key in the translations/xx.json files.
 REPAIR_SCANNER_WITHOUT_AREA = "scanner_without_area"
 REPAIR_SCANNER_SILENT = "scanner_silent"
+REPAIR_AUTOTUNE_PROPOSAL = "autotune_proposal"
+REPAIR_RECEIVER_MOVED = "receiver_moved"
 
 # A proxy that has sent nothing for this long is reported in a repair.
 SCANNER_SILENT_AFTER = 30 * 60  # seconds

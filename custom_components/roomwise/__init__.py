@@ -21,6 +21,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.entity_registry import async_migrate_entries
 
+from .autotune_recheck import CONF_AUTOTUNE_RECHECK, AutotuneRecheck, async_forget_recheck
 from .const import (
     _LOGGER,
     CONF_DEVICES,
@@ -47,6 +48,7 @@ class BermudaData:
     """Holds global data for Bermuda."""
 
     coordinator: BermudaDataUpdateCoordinator
+    recheck: AutotuneRecheck | None = None  # the weekly auto-tune check, when switched on
 
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -75,6 +77,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: BermudaConfigEntry) -> b
         await on_failure()
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    if entry.options.get(CONF_AUTOTUNE_RECHECK):
+        recheck = AutotuneRecheck(hass, entry, coordinator)
+        await recheck.async_start()
+        entry.runtime_data.recheck = recheck
+    else:
+        await async_forget_recheck(hass)
 
     entry.async_on_unload(entry.add_update_listener(async_reload_entry))
 
@@ -190,6 +199,7 @@ async def async_remove_entry(hass: HomeAssistant, entry: BermudaConfigEntry) -> 
     """Clear our repairs when the integration is removed (not on unload, so a reload keeps them)."""
     ir.async_delete_issue(hass, DOMAIN, REPAIR_SCANNER_SILENT)
     ir.async_delete_issue(hass, DOMAIN, REPAIR_SCANNER_WITHOUT_AREA)
+    await async_forget_recheck(hass)
 
 
 async def async_reload_entry(hass: HomeAssistant, entry: BermudaConfigEntry) -> None:
