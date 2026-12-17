@@ -25,15 +25,13 @@ def moved_receivers(before: dict[str, dict[str, float]], now: dict[str, dict[str
     before is receiver -> device -> median rssi, now is device -> receiver ->
     median rssi (as in TuneReport). Returns (moved, compared). A device the
     receiver no longer hears counts as NOT_HEARD_DBM, but only while another
-    receiver still hears it: otherwise the device is simply switched off.
+    receiver still hears it: a device nobody hears is simply switched off.
     """
     moved: set[str] = set()
     compared: set[str] = set()
     for receiver, readings in before.items():
         changes = [
-            abs(now[device].get(receiver, NOT_HEARD_DBM) - rssi)
-            for device, rssi in readings.items()
-            if any(other != receiver for other in now.get(device, {}))
+            abs(now[device].get(receiver, NOT_HEARD_DBM) - rssi) for device, rssi in readings.items() if now.get(device)
         ]
         if len(changes) < MOVED_MIN_DEVICES:
             continue

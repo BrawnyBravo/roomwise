@@ -36,9 +36,15 @@ def test_devices_it_no_longer_hears_count_when_another_receiver_hears_them():
     assert moved_receivers(BEFORE, _now((None, None, None, None), (-80, -75, -70, -60)))[0] == {"a"}
 
 
-def test_devices_nobody_else_hears_say_nothing():
+def test_devices_nobody_hears_say_nothing():
     """Two lamps are unplugged: only two devices are left to compare, too few to judge."""
-    assert moved_receivers(BEFORE, _now((None, None, -70, -90), (None, None, -70, -60))) == (set(), set())
+    now = _now((None, None, -70, -90), (None, None, -70, -60))
+    assert moved_receivers(BEFORE, now) == (set(), set())
+    assert moved_receivers(BEFORE, {**now, "d1": {}, "d2": {}}) == (set(), set())
+
+
+def test_devices_only_the_moved_receiver_hears_count_too():
+    assert moved_receivers({"a": BEFORE["a"]}, {f"d{n}": {"a": -40.0} for n in range(1, 4)}) == ({"a"}, {"a"})
 
 
 def test_one_moved_device_does_not_blame_the_receivers():
