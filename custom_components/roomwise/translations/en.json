@@ -217,7 +217,7 @@
         "step": {
           "confirm": {
             "title": "Was a Bluetooth proxy moved?",
-            "description": "In two checks in a row, these proxies heard the devices that never move very differently from before:\n\n{receivers}\n\nIf a proxy is now in another room, first change its area on its device page. Then press Submit: Roomwise takes where it is now as normal and checks the tuning again within about an hour. No setting is changed.\n\nIf it was not moved, something may be blocking it or it may be faulty. New tuning suggestions wait until this is settled."
+            "description": "In two checks in a row, these proxies heard the devices that never move very differently from before:\n\n{receivers}\n\nIf a proxy is now in another room, first change its area on its device page. Then press Submit: Roomwise takes where it is now as normal and checks the tuning again within about an hour. No setting is changed.\n\nIf it was not moved, something may be blocking it or it may be faulty. New tuning suggestions wait until you press Submit or the proxy hears them as before; ignoring this repair keeps them waiting."
           }
         },
         "abort": {

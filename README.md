@@ -238,7 +238,7 @@ Roomwise listen for 10 minutes once a week, in the background. It is off unless 
 - **A proxy that seems to have been moved** appears as a repair after two checks in a row (a day apart) in
   which it heard your fixed devices very differently (by 10 dB or more for at least half of them). Give
   the proxy its new area if it has one, then Submit; that changes no setting, it only makes Roomwise learn the
-  new position. Until you do, no new tuning is suggested. A move of a metre or two, or to a spot that
+  new position. Until you do, no new tuning is suggested, also when you ignore the repair. A move of a metre or two, or to a spot that
   hears much the same, is usually not noticed.
 
 It uses the devices you picked the last time you applied auto-tune (before that, those whose room

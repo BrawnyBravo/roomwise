@@ -211,8 +211,9 @@ class AutotuneRecheck:
             moved = set()
             baseline.clear()
         for sid, area in areas.items():
+            # Follow slow changes and new or removed devices; only a doubtful receiver keeps the old picture.
             heard = {device: by[sid] for device, by in now.items() if sid in by}
-            if sid not in baseline and len(heard) >= MOVED_MIN_DEVICES:
+            if sid not in moved and len(heard) >= MOVED_MIN_DEVICES:
                 baseline[sid] = {"area": area, "heard": heard}
 
         confirmed = moved & set(self._state.get("suspects", []))

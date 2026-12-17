@@ -484,12 +484,22 @@ async def test_one_odd_check_is_forgotten(hass: HomeAssistant, house: House):
     assert house.issue(REPAIR_RECEIVER_MOVED) is None
 
 
+async def test_slow_drift_is_not_a_move(hass: HomeAssistant, house: House):
+    """3 dB a week adds up to 18 dB, but it never jumps."""
+    await house.start()
+    for week in range(7):
+        heard = [{SCN_A: by[SCN_A] - 3 * week, SCN_B: by[SCN_B]} for by in NORMAL]
+        await house.check(_report(heard=heard))
+        assert house.state["suspects"] == []
+
+
 async def test_ignored_move_stays_ignored(hass: HomeAssistant, house: House):
     await _moved_house(house)
     await house.check()
     ir.async_ignore_issue(hass, DOMAIN, REPAIR_RECEIVER_MOVED, True)
     await house.check()
     assert house.issue(REPAIR_RECEIVER_MOVED).dismissed_version is not None
+    assert house.issue() is None  # and suggestions stay paused, as the repair says
 
 
 async def test_receiver_given_a_new_room_is_not_reported(hass: HomeAssistant, house: House):
