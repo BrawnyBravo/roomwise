@@ -225,6 +225,27 @@ Apply saves exactly three things in Roomwise's options:
 
 Nothing is saved if you close the dialog or untick Apply.
 
+### Weekly check (optional)
+
+Furniture moves, proxies move, and a tuning can get out of date. **Configure, Weekly auto-tune check** makes
+Roomwise listen for 10 minutes once a week, in the background. It is off unless you switch it on, and it
+**never changes a setting by itself**.
+
+- **A better tuning** appears as a repair with the same tables as above. Submit saves the offsets and range
+  limits shown; closing the window changes nothing. Ignoring it hides it until a different tuning is
+  found. If your settings or a proxy's room changed in the meantime, or it is more than two weeks old, it is
+  not applied and Roomwise checks again.
+- **A proxy that seems to have been moved** appears as a repair after two checks in a row (a day apart) in
+  which it heard your fixed devices very differently (by 10 dB or more for at least half of them). Give
+  the proxy its new area if it has one, then Submit; that changes no setting, it only makes Roomwise learn the
+  new position. Until you do, no new tuning is suggested, also when you ignore the repair. A move of a metre or two, or to a spot that
+  hears much the same, is usually not noticed.
+
+It uses the devices you picked the last time you applied auto-tune (before that, those whose room
+Home Assistant knows) and needs at least 3 of them. It waits while a proxy is quiet, because its room
+would look wrong. The first check starts about an hour after you switch it on. Home Assistant restarts do not
+reset the week.
+
 ### How to undo it
 
 Open **Configure, Reset auto-tune settings**. It lists the saved per-proxy range limits, the current

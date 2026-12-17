@@ -119,6 +119,16 @@
         "title": "Confirm rooms",
         "description": "Pick the room each of the {count} devices is in. Leave a room empty to skip that device. Keep this window open while Roomwise listens."
       },
+      "autotune_recheck": {
+        "title": "Weekly auto-tune check",
+        "description": "Once a week Roomwise can listen for {minutes} minutes in the background and check whether the rooms would read better with other settings, and whether a Bluetooth proxy seems to have been moved. You do not need to keep anything open.\n\nIt never changes a setting by itself: when it finds something, a repair appears under Settings, and you decide.\n\nIt uses the devices you picked the last time you applied \"Auto-tune rooms\", or, before that, the ones whose room Home Assistant knows. Right now that is {device_count} devices; at least {min_devices} are needed.",
+        "data": {
+          "autotune_recheck": "Check once a week"
+        },
+        "data_description": {
+          "autotune_recheck": "The first check starts about an hour after you switch this on. Switching it off removes its repairs and what it remembered; your settings stay as they are."
+        }
+      },
       "autotune_reset": {
         "title": "Reset auto-tune settings",
         "description": "Settings auto-tune may have saved:\n\n**Per-receiver range limits** (the global max radius is {global_radius} m):\n{radius_lines}\n\n**Receiver signal offsets** (also editable in Calibration 2):\n{offset_lines}\n\n**Remembered devices that never move:** {landmark_count}\n\nTick what to reset, then Submit. Nothing else is changed.",
@@ -185,6 +195,36 @@
     "scanner_silent": {
       "title": "Some Bluetooth Proxies have gone quiet",
       "description": "Roomwise has not heard anything from the following Bluetooth proxies for more than {minutes} minutes, so the rooms they cover may not be tracked. Check that each proxy is powered on and connected to your network. This repair clears itself once they are heard again.\n\n{scannerlist}"
+    },
+    "autotune_proposal": {
+      "title": "Roomwise found a better room tuning",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Use the new room tuning?",
+            "description": "The weekly check listened to your devices that never move.\n\n{summary}\n\nEach device is checked using settings tuned without it, so this is a fair test.\n\n{table}\n\nSubmit saves the offsets and range limits shown above. Close this window to change nothing. To undo it later, use \"Reset auto-tune settings\" in Roomwise's options."
+          }
+        },
+        "abort": {
+          "outdated": "Nothing was changed: your settings or proxies have changed since this was worked out. Roomwise will check again within about an hour.",
+          "not_running": "Nothing was changed: the weekly check is not running. Try again when Roomwise has started, or switch the check on in its options."
+        }
+      }
+    },
+    "receiver_moved": {
+      "title": "A Bluetooth proxy seems to have been moved",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Was a Bluetooth proxy moved?",
+            "description": "In two checks in a row, these proxies heard the devices that never move very differently from before:\n\n{receivers}\n\nIf a proxy is now in another room, first change its area on its device page. Then press Submit: Roomwise takes where it is now as normal and checks the tuning again within about an hour. No setting is changed.\n\nIf it was not moved, something may be blocking it or it may be faulty. New tuning suggestions wait until you press Submit or the proxy hears them as before; ignoring this repair keeps them waiting."
+          }
+        },
+        "abort": {
+          "outdated": "Nothing was changed: this has been updated since you opened it. Open it again if it is still listed.",
+          "not_running": "Nothing was changed: the weekly check is not running. Try again when Roomwise has started, or switch the check on in its options."
+        }
+      }
     }
   }
 }

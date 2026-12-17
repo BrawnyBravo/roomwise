@@ -219,6 +219,7 @@ class BermudaOptionsFlowHandler(AutotuneOptionsMixin, OptionsFlow):
                 "calibration1_global": "Calibration 1: Global",
                 "calibration2_scanners": "Calibration 2: Scanner RSSI Offsets",
                 "autotune": "Auto-tune rooms",
+                "autotune_recheck": "Weekly auto-tune check",
                 "autotune_reset": "Reset auto-tune settings",
             },
             description_placeholders=messages,
